@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="studio_obsidian">#FF0D0C12</color>
+    <color name="studio_surface">#FF17161F</color>
+    <color name="studio_amber">#FFF59E0B</color>
+    <color name="studio_coral">#FFFF5C5C</color>
+    <color name="studio_cyan">#FF2DD4BF</color>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+</resources>

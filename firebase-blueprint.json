@@ -1,0 +1,155 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated SampleCrate user profile stored privately per user.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID matching the document ID."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "User display name from Google Sign-In."
+        },
+        "email": {
+          "type": "string",
+          "description": "Optional user email from Google Sign-In."
+        },
+        "photoUrl": {
+          "type": "string",
+          "description": "Optional Google profile photo URL."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server-generated creation timestamp (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server-generated last update timestamp (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": ["uid", "displayName", "createdAt", "updatedAt"]
+    },
+    "OriginalTrackInfo": {
+      "title": "OriginalTrackInfo",
+      "description": "Identified original song or source sound metadata.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "artist": { "type": "string" },
+        "album": { "type": "string" },
+        "releaseYear": { "type": "string" },
+        "genre": { "type": "string" },
+        "bpmOrKey": { "type": "string" },
+        "confidence": { "type": "string" },
+        "clipSummary": { "type": "string" }
+      },
+      "required": ["title", "artist", "album", "releaseYear", "genre", "bpmOrKey", "confidence", "clipSummary"]
+    },
+    "SampleScan": {
+      "title": "SampleScan",
+      "description": "Cloud-synced audio recognition, sample lineage, external placements, and matched local track references.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "timestampMs": {
+          "type": "integer",
+          "description": "Client scan creation epoch milliseconds for ordering."
+        },
+        "sourceType": {
+          "type": "string",
+          "enum": ["MIC", "FILE", "LIBRARY", "HUM_SING"],
+          "description": "Audio capture source mode."
+        },
+        "sourceLabel": {
+          "type": "string",
+          "description": "Human-readable label for the captured audio or file."
+        },
+        "sourceUriString": {
+          "type": "string",
+          "description": "Optional URI of the local captured or picked audio."
+        },
+        "recognized": {
+          "type": "boolean",
+          "description": "Whether a primary track match was identified."
+        },
+        "originalTrack": {
+          "$ref": "#/entities/OriginalTrackInfo",
+          "description": "Native map describing the identified original track."
+        },
+        "sampledFrom": {
+          "type": "array",
+          "description": "Bounded list of native maps for earlier source samples."
+        },
+        "usedInTracks": {
+          "type": "array",
+          "description": "Bounded list of native maps for downstream songs/DJs using this sample."
+        },
+        "externalAppearances": {
+          "type": "array",
+          "description": "Bounded list of native maps for films, TV, commercials, games, DJ sets, and media."
+        },
+        "melodyNotes": {
+          "type": "string",
+          "description": "Musical/melodic contour summary for hummed/sung queries."
+        },
+        "humAlternatives": {
+          "type": "array",
+          "description": "Bounded list of alternative melody match candidate maps."
+        },
+        "searchableKeywords": {
+          "type": "array",
+          "description": "Bounded list of search keywords for local library matching."
+        },
+        "libraryMatches": {
+          "type": "array",
+          "description": "Bounded list of matched local library track summary maps."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server-generated creation timestamp (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server-generated last update timestamp (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "timestampMs",
+        "sourceType",
+        "sourceLabel",
+        "recognized",
+        "originalTrack",
+        "sampledFrom",
+        "usedInTracks",
+        "externalAppearances",
+        "melodyNotes",
+        "humAlternatives",
+        "searchableKeywords",
+        "libraryMatches",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profile document indexed by Firebase Auth UID."
+    },
+    "/users/{userId}/scans/{scanId}": {
+      "schema": { "$ref": "#/entities/SampleScan" },
+      "description": "User-owned Sample Crate history containing recognized songs, sample trees, and placements."
+    }
+  }
+}

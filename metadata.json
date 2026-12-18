@@ -1,0 +1,6 @@
+{
+  "name": "SampleCrate",
+  "description": "Identify songs and sound bites by listening or file upload, trace original artists and DJ samples across vocals and instrumentals, and scan your local media library for matching tracks.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
