@@ -99,6 +99,7 @@ fun SampleDetailView(
     onRunDeepScan: () -> Unit,
     onExpandAppearances: () -> Unit,
     onBack: () -> Unit,
+    onOpenBreakdown: (() -> Unit)? = null,
     modifier: Modifier = Modifier
 ) {
     BackHandler(onBack = onBack)
@@ -313,6 +314,28 @@ fun SampleDetailView(
                                         style = MaterialTheme.typography.bodyMedium,
                                         color = CrateViolet,
                                         modifier = Modifier.padding(10.dp)
+                                    )
+                                }
+                            }
+
+                            if (onOpenBreakdown != null) {
+                                Spacer(modifier = Modifier.height(12.dp))
+                                OutlinedButton(
+                                    onClick = onOpenBreakdown,
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .testTag("detail_open_breakdown_button")
+                                ) {
+                                    Icon(
+                                        imageVector = Icons.Rounded.GraphicEq,
+                                        contentDescription = null,
+                                        tint = StudioAmber,
+                                        modifier = Modifier.size(18.dp)
+                                    )
+                                    Spacer(modifier = Modifier.width(8.dp))
+                                    Text(
+                                        text = stringResource(R.string.open_breakdown),
+                                        color = StudioAmber
                                     )
                                 }
                             }

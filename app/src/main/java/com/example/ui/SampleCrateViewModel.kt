@@ -122,6 +122,9 @@ class SampleCrateViewModel(
     private val _selectedDetailScan = MutableStateFlow<SampleAnalysisResult?>(null)
     val selectedDetailScan: StateFlow<SampleAnalysisResult?> = _selectedDetailScan.asStateFlow()
 
+    private val _selectedBreakdownScan = MutableStateFlow<SampleAnalysisResult?>(null)
+    val selectedBreakdownScan: StateFlow<SampleAnalysisResult?> = _selectedBreakdownScan.asStateFlow()
+
     private val _selectedElementFilter = MutableStateFlow<SampleElementType?>(null)
     val selectedElementFilter: StateFlow<SampleElementType?> = _selectedElementFilter.asStateFlow()
 
@@ -594,6 +597,10 @@ class SampleCrateViewModel(
         _deepScanState.value = DeepScanUiState.Idle
         _expandState.value = ExpandAppearancesUiState.Idle
         _selectedDetailScan.value = scan
+    }
+
+    fun openBreakdownScan(scan: SampleAnalysisResult) {
+        _selectedBreakdownScan.value = scan
     }
 
     fun closeDetailScan() {

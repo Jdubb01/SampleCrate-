@@ -56,4 +56,8 @@
     <string name="open_settings">Open Settings</string>
     <string name="winamp_title">Winamp Deck</string>
     <string name="winamp_subtitle">Play your local media library with 5-band EQ &amp; live spectrum.</string>
+    <string name="nav_samples">Samples</string>
+    <string name="breakdown_title">Sample Breakdown</string>
+    <string name="breakdown_subtitle">Matched DJ samples, original artists &amp; vocal/instrumental timestamps.</string>
+    <string name="open_breakdown">Timestamp Breakdown</string>
 </resources>

@@ -122,6 +122,7 @@ fun ListenScreen(
     onExpandAppearances: () -> Unit,
     onOpenLibraryTab: () -> Unit,
     onOpenSettings: () -> Unit,
+    onOpenBreakdown: (com.example.data.model.SampleAnalysisResult) -> Unit = {},
     modifier: Modifier = Modifier
 ) {
     val context = LocalContext.current
@@ -146,6 +147,7 @@ fun ListenScreen(
             onRunDeepScan = onRunDeepScan,
             onExpandAppearances = onExpandAppearances,
             onBack = onResetToListen,
+            onOpenBreakdown = { onOpenBreakdown(listenState.result) },
             modifier = modifier
         )
         return

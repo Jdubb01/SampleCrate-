@@ -85,7 +85,7 @@ class SampleAnalysisRepository {
                 description = "Specific explanation of how the DJ/artist used the instrumental, vocal, beat, or full clip"
             ),
             "timestampHint" to Schema.string(
-                description = "Approximate timestamp or section where the sample appears (e.g. '0:00 Intro', 'Chorus')"
+                description = "Approximate timestamp range or section where the vocal or instrumental sample appears (e.g. '0:00–0:24 Intro', '0:48–1:12 Chorus')"
             )
         ),
         optionalProperties = listOf("album", "releaseYear", "timestampHint")

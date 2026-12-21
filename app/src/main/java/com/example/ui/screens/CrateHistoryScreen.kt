@@ -94,6 +94,7 @@ fun CrateHistoryScreen(
     onRunDeepScan: (SampleAnalysisResult) -> Unit,
     onExpandAppearances: (SampleAnalysisResult) -> Unit,
     onOpenSettings: () -> Unit,
+    onOpenBreakdown: (SampleAnalysisResult) -> Unit = {},
     modifier: Modifier = Modifier
 ) {
     if (selectedScan != null) {
@@ -116,6 +117,7 @@ fun CrateHistoryScreen(
             onRunDeepScan = { onRunDeepScan(selectedScan) },
             onExpandAppearances = { onExpandAppearances(selectedScan) },
             onBack = onCloseScan,
+            onOpenBreakdown = { onOpenBreakdown(selectedScan) },
             modifier = modifier
         )
         return

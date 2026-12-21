@@ -14,10 +14,12 @@ import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Album
 import androidx.compose.material.icons.outlined.Equalizer
+import androidx.compose.material.icons.outlined.GraphicEq
 import androidx.compose.material.icons.outlined.LibraryMusic
 import androidx.compose.material.icons.outlined.Mic
 import androidx.compose.material.icons.rounded.Album
 import androidx.compose.material.icons.rounded.Equalizer
+import androidx.compose.material.icons.rounded.GraphicEq
 import androidx.compose.material.icons.rounded.LibraryMusic
 import androidx.compose.material.icons.rounded.Mic
 import androidx.compose.material3.Icon
@@ -69,6 +71,7 @@ import com.example.ui.auth.signOutFromSampleCrate
 import com.example.ui.screens.CrateHistoryScreen
 import com.example.ui.screens.LibraryScreen
 import com.example.ui.screens.ListenScreen
+import com.example.ui.screens.SampleBreakdownScreen
 import com.example.ui.screens.SettingsScreen
 import com.example.ui.screens.WinampPlayerScreen
 import com.example.ui.theme.SampleCrateTheme
@@ -81,6 +84,7 @@ import com.google.firebase.firestore.FirebaseFirestore
 
 private const val ROUTE_LISTEN = "listen"
 private const val ROUTE_LIBRARY = "library"
+private const val ROUTE_SAMPLES = "samples"
 private const val ROUTE_PLAYER = "player"
 private const val ROUTE_CRATE = "crate"
 private const val ROUTE_SETTINGS = "settings"
@@ -213,6 +217,7 @@ fun SampleCrateApp(
     val scanHistory by viewModel.scanHistory.collectAsStateWithLifecycle()
     val cloudSyncState by viewModel.cloudSyncState.collectAsStateWithLifecycle()
     val selectedDetailScan by viewModel.selectedDetailScan.collectAsStateWithLifecycle()
+    val selectedBreakdownScan by viewModel.selectedBreakdownScan.collectAsStateWithLifecycle()
     val selectedFilter by viewModel.selectedElementFilter.collectAsStateWithLifecycle()
     val selectedExternalCategory by viewModel.selectedExternalCategory.collectAsStateWithLifecycle()
     val librarySearchQuery by viewModel.librarySearchQuery.collectAsStateWithLifecycle()
@@ -225,6 +230,7 @@ fun SampleCrateApp(
     val tabs = listOf(
         NavTab(ROUTE_LISTEN, R.string.nav_listen, Icons.Rounded.Mic, Icons.Outlined.Mic),
         NavTab(ROUTE_LIBRARY, R.string.nav_library, Icons.Rounded.LibraryMusic, Icons.Outlined.LibraryMusic),
+        NavTab(ROUTE_SAMPLES, R.string.nav_samples, Icons.Rounded.GraphicEq, Icons.Outlined.GraphicEq),
         NavTab(ROUTE_PLAYER, R.string.nav_player, Icons.Rounded.Equalizer, Icons.Outlined.Equalizer),
         NavTab(ROUTE_CRATE, R.string.nav_crate, Icons.Rounded.Album, Icons.Outlined.Album)
     )
@@ -363,7 +369,11 @@ fun SampleCrateApp(
                                 }
                             },
                             onOpenLibraryTab = { navigateToTab(ROUTE_LIBRARY) },
-                            onOpenSettings = ::openSettings
+                            onOpenSettings = ::openSettings,
+                            onOpenBreakdown = { scan ->
+                                viewModel.openBreakdownScan(scan)
+                                navigateToTab(ROUTE_SAMPLES)
+                            }
                         )
                     }
 
@@ -396,6 +406,23 @@ fun SampleCrateApp(
                                 viewModel.playTrackInWinamp(track)
                                 navigateToTab(ROUTE_PLAYER)
                             },
+                            onOpenSettings = ::openSettings
+                        )
+                    }
+
+                    composable(ROUTE_SAMPLES) {
+                        SampleBreakdownScreen(
+                            scanHistory = scanHistory,
+                            selectedScan = selectedBreakdownScan,
+                            playingUri = playingUri,
+                            isAudioPlaying = isAudioPlaying,
+                            onSelectScan = viewModel::openBreakdownScan,
+                            onTogglePlayUri = viewModel::toggleAudioPreview,
+                            onOpenFullDetails = { scan ->
+                                viewModel.openDetailScan(scan)
+                                navigateToTab(ROUTE_CRATE)
+                            },
+                            onGoToListen = { navigateToTab(ROUTE_LISTEN) },
                             onOpenSettings = ::openSettings
                         )
                     }
@@ -458,7 +485,11 @@ fun SampleCrateApp(
                             onExpandAppearances = { scan ->
                                 viewModel.expandAllAppearances(scan, isFromDetailTab = true)
                             },
-                            onOpenSettings = ::openSettings
+                            onOpenSettings = ::openSettings,
+                            onOpenBreakdown = { scan ->
+                                viewModel.openBreakdownScan(scan)
+                                navigateToTab(ROUTE_SAMPLES)
+                            }
                         )
                     }
 
