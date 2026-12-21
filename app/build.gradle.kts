@@ -16,8 +16,8 @@ android {
     applicationId = "com.aistudio.samplecrate.mvrkpx"
     minSdk = 24
     targetSdk = 37
-    versionCode = 4
-    versionName = "4.0"
+    versionCode = 9
+    versionName = "9.0"
 
     testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
   }
